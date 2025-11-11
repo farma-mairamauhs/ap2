@@ -1,0 +1,95 @@
+// Arquivo: Veiculo.java
+
+public abstract class Veiculo {
+    // Atributos
+    public String marca;
+    public String modelo;
+    private int ano;
+
+    // Getter e Setter para o atributo 'ano'
+    public int getAno() {
+        return ano;
+    }
+
+    public void setAno(int ano) {
+        if (ano > 1885 && ano <= 2025) { // Validação simples
+            this.ano = ano;
+        } else {
+            System.out.println("Ano inválido! Definindo como 2000 por padrão.");
+            this.ano = 2000;
+        }
+    }
+
+    // Método abstrato (deve ser implementado pelas subclasses)
+    public abstract String informacoesVeiculo();
+}
+
+// Arquivo: Carro.java
+
+public class Carro extends Veiculo {
+    public int numeroPortas;
+
+    // Implementação do método abstrato
+    @Override
+    public String informacoesVeiculo() {
+        return "=== CARRO ===\n" +
+               "Marca: " + marca + "\n" +
+               "Modelo: " + modelo + "\n" +
+               "Ano: " + getAno() + "\n" +
+               "Número de Portas: " + numeroPortas + "\n";
+    }
+}
+
+// Arquivo: Moto.java
+
+public class Moto extends Veiculo {
+    private int cilindrada;
+
+    // Métodos de acesso (get e set) para o atributo privado
+    public int getCilindrada() {
+        return cilindrada;
+    }
+
+    public void setCilindrada(int cilindrada) {
+        if (cilindrada > 0) {
+            this.cilindrada = cilindrada;
+        } else {
+            System.out.println("Cilindrada inválida! Definindo como 125 por padrão.");
+            this.cilindrada = 125;
+        }
+    }
+
+    // Implementação do método abstrato
+    @Override
+    public String informacoesVeiculo() {
+        return "=== MOTO ===\n" +
+               "Marca: " + marca + "\n" +
+               "Modelo: " + modelo + "\n" +
+               "Ano: " + getAno() + "\n" +
+               "Cilindrada: " + cilindrada + " cc\n";
+    }
+}
+
+// Arquivo: Main.java
+
+public class Main {
+    public static void main(String[] args) {
+        // Criando e configurando um carro
+        Carro carro = new Carro();
+        carro.marca = "Toyota";
+        carro.modelo = "Corolla";
+        carro.setAno(2020);
+        carro.numeroPortas = 4;
+
+        // Criando e configurando uma moto
+        Moto moto = new Moto();
+        moto.marca = "Honda";
+        moto.modelo = "CB 500F";
+        moto.setAno(2022);
+        moto.setCilindrada(500);
+
+        // Exibindo informações
+        System.out.println(carro.informacoesVeiculo());
+        System.out.println(moto.informacoesVeiculo());
+    }
+}
